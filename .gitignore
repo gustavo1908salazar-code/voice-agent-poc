@@ -1,0 +1,23 @@
+# Entorno virtual
+voice_venv/
+
+# Variables de entorno
+.env
+
+echo ".env.yaml" >> .gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Logs
+logs/*.log
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

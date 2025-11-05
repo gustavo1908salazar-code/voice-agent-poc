@@ -1,0 +1,30 @@
+# VCS / editor
+.git
+.gitignore
+.vscode
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.eggs/
+.cache/
+.mypy_cache/
+.pytest_cache/
+
+# Entornos
+.env
+voice_venv/
+venv/
+.envrc
+
+# Artefactos
+dist/
+build/
+*.log
+logs/
+deployment/
