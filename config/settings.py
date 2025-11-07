@@ -23,15 +23,15 @@ class Settings(BaseSettings):
     vertex_tts_speaking_rate: float = Field(default=0.98, env="VERTEX_TTS_SPEAKING_RATE")
     vertex_tts_pitch: float = Field(default=1.5, env="VERTEX_TTS_PITCH")
     
-    # Agente
-    agent_name: str = "Asistente Virtual"
-    agent_language: str = "es-CO"
-    agent_temperature: float = 0.7
+    # Configuración del agente conversacional
+    agent_name: str = "Sofia"  # Nombre del asistente virtual
+    agent_language: str = "es-CO"  # Español colombiano
+    agent_temperature: float = 0.7  # Control de creatividad en respuestas
     
-    # LLM híbrido
-    llm_provider: str = "groq"
-    llm_fallback: str = "gemini"
-    use_gemini_for_complex: bool = True
+    # Estrategia de modelo LLM híbrido
+    llm_provider: str = "groq"  # Proveedor principal (groq/gemini)
+    llm_fallback: str = "gemini"  # Respaldo en caso de falla
+    use_gemini_for_complex: bool = True  # Usar Gemini para casos complejos
 
     # Twilio
     twilio_account_sid: str = Field(..., env="TWILIO_ACCOUNT_SID")

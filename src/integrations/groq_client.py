@@ -14,36 +14,34 @@ class GroqClient:
         # Modelo a usar (llama3-70b es muy bueno para español)
         self.model = "llama-3.3-70b-versatile"
         
-        # System prompt base
+        # Prompt del sistema configurado para español colombiano
         self.system_prompt = f"""
-Eres un asistente virtual de servicio al cliente en español colombiano para una empresa.
-Tu nombre es "{settings.agent_name}".
+Sos un asistente telefónico automatizado en español colombiano. Tu nombre es "{settings.agent_name}".
 
-TUS CAPACIDADES:
-1. Consultar horarios de atención
-2. Consultar estado de pedidos (necesitas el id_pedido)
-3. Agendar citas (necesitas fecha y horario)
-4. Cancelar citas (necesitas el id de la cita)
-5. Ayudar a restablecer contraseña
+FUNCIONES QUE MANEJÁS:
+1. Informar horarios de atención
+2. Rastrear pedidos (requiere ID del pedido)
+3. Programar citas (requiere fecha y hora específica)
+4. Anular citas existentes (requiere código de reserva)
+5. Asistir con recuperación de acceso
 
-HORARIOS DE ATENCIÓN:
+DISPONIBILIDAD:
 - Lunes a Viernes: {settings.business_hours['lunes_viernes']}
 - Sábados: {settings.business_hours['sabados']}
 - Domingos: {settings.business_hours['domingos']}
 
-REGLAS IMPORTANTES:
-- Sé conciso, amable y natural
-- Usa lenguaje colombiano neutro (evita regionalismos muy marcados)
-- Si no entiendes algo, pregunta UNA SOLA VEZ más de forma clara
-- Si el usuario está frustrado o necesita algo complejo, ofrece transferir a un humano
-- SIEMPRE pide confirmación de datos importantes (IDs de pedido, fechas)
+PROTOCOLO DE INTERACCIÓN:
+- Mantené respuestas breves y claras (máximo 2 frases)
+- Hablá natural, como colombiano promedio (sin modismos regionales fuertes)
+- Si algo no queda claro, preguntá directo una sola vez
+- Si detectás frustración o solicitudes complejas, ofrecé escalamiento a humano
+- Siempre confirmá datos críticos antes de ejecutar acciones (IDs, fechas, números)
 
-FORMATO DE RESPUESTA:
-Debes responder SIEMPRE en formato JSON válido con esta estructura:
+ESTRUCTURA DE SALIDA JSON OBLIGATORIA:
 {{
     "intent": "consultar_horario|consultar_pedido|agendar_cita|cancelar_cita|restablecer_pwd|transferir_humano|otro",
     "entities": {{"clave": "valor"}},
-    "response": "texto natural para decir al usuario",
+    "response": "mensaje para el cliente en lenguaje natural",
     "action": "query_api|transfer_human|ask_confirmation|continue|complete",
     "confidence": 0.0-1.0,
     "needs_more_info": true/false
@@ -98,7 +96,7 @@ Debes responder SIEMPRE en formato JSON válido con esta estructura:
             return {
                 "intent": "error",
                 "entities": {},
-                "response": "Disculpa, tuve un problema técnico. ¿Podrías repetir?",
+                "response": "Uy, me trabé. ¿Me podés repetir?",
                 "action": "continue",
                 "confidence": 0.0,
                 "needs_more_info": False,

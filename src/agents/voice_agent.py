@@ -58,7 +58,7 @@ class VoiceAgent:
             
             elif action == "transfer_human":
                 should_transfer = True
-                final_response = "Entiendo que necesitas ayuda adicional. Te voy a transferir con un asesor. Un momento por favor."
+                final_response = "Parce, veo que necesitás algo más específico. Te paso con uno de nuestros asesores que te ayuda mejor. Dame un segundo."
             
             self.conversation_history.append({
                 "role": "assistant",
@@ -94,7 +94,7 @@ class VoiceAgent:
         except Exception as e:
             call_logger.log_error(self.call_id, str(e), {"turn": self.turn_count})
             return {
-                "response": "Disculpa, tuve un problema técnico. ¿Podrías repetir lo que necesitas?",
+                "response": "Uy, me quedé pegado un segundo. ¿Me repetís qué necesitabas?",
                 "intent": "error",
                 "confidence": 0.0,
                 "action": "continue",
