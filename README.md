@@ -8,9 +8,9 @@ Agente de voz inteligente que atiende llamadas en español colombiano, gestiona 
 
 ## ✨ Características
 
-- 🗣️ Voz Neural2 con variación emocional (estilo ChatGPT Voice)
+- 🗣️ OpenAI TTS (Nova) - Voz natural con control de velocidad/volumen
 - 🧠 LLM híbrido: Groq (Llama 3.3 70B) + Gemini para casos complejos
-- 🇨🇴 Optimizado para español colombiano
+- 🇨🇴 Optimizado para español colombiano (mirá, dale, listo)
 - 📞 Integración con Twilio para telefonía
 - 📊 Logs estructurados y métricas LLM
 
@@ -19,7 +19,7 @@ Agente de voz inteligente que atiende llamadas en español colombiano, gestiona 
 ### Requisitos
 
 - Python 3.11+
-- Cuentas: [Twilio](https://www.twilio.com/), [Groq](https://console.groq.com/) (gratuita), [Google Cloud](https://console.cloud.google.com/)
+- Cuentas: [Twilio](https://www.twilio.com/), [Groq](https://console.groq.com/) (gratuita), [OpenAI](https://platform.openai.com/), [Google Cloud](https://console.cloud.google.com/)
 
 ### Instalación
 
@@ -47,6 +47,8 @@ GEMINI_API_KEY=your_key
 GOOGLE_CLOUD_PROJECT=your-project-id
 GOOGLE_APPLICATION_CREDENTIALS=data/credentials.json
 GROQ_API_KEY=your_key
+OPENAI_API_KEY=your_key
+TTS_PROVIDER=openai  # openai o vertex
 TWILIO_ACCOUNT_SID=your_sid
 TWILIO_AUTH_TOKEN=your_token
 TWILIO_PHONE_NUMBER=+1234567890
@@ -71,8 +73,8 @@ ssh -R 80:127.0.0.1:8000 nokey@localhost.run
 Usuario ──▶ Twilio ──▶ FastAPI ──▶ Groq LLM
   ▲           │          │            │
   │           │          ▼            ▼
-  └───────────┴────── Vertex AI ── Gemini (fallback)
-                        TTS
+  └───────────┴────── OpenAI ──── Gemini (fallback)
+                      TTS Nova
 ```
 
 ## 📁 Estructura
@@ -85,7 +87,8 @@ src/
 │   └── vertex_voice_routes.py  # Testing TTS
 ├── integrations/
 │   ├── llm_client.py           # Cliente híbrido Groq/Gemini
-│   ├── vertex_speech_service.py # Google Cloud TTS/STT
+│   ├── openai_speech_service.py # OpenAI TTS (Nova)
+│   ├── vertex_speech_service.py # Google Cloud TTS (alternativa)
 │   └── appointment_storage.py  # Gestión de citas
 └── services/reminder_service.py # Recordatorios automáticos
 ```
@@ -121,9 +124,9 @@ gcloud run deploy voice-agent-api --source . --region us-central1 --memory 1Gi
 
 ## ⚙️ Configuración
 
-**Cambiar voz**: Edita `.env` → `VERTEX_TTS_VOICE`, `VERTEX_TTS_SPEAKING_RATE`, `VERTEX_TTS_PITCH`
+**Cambiar TTS**: Edita `.env` → `TTS_PROVIDER=openai` o `vertex`
 
-**Ajustar emociones**: `src/integrations/vertex_speech_service.py` → `emotion_map`
+**Ajustar velocidad/volumen**: `src/integrations/openai_speech_service.py` → `default_speed`, `volume_boost_db`, `speed_map`
 
 **Horarios**: `config/settings.py` → `business_hours`
 
