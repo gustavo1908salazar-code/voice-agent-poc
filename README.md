@@ -129,7 +129,7 @@ gcloud run deploy voice-agent-api --source . --region us-central1 --memory 1Gi
 
 ## 📝 Licencia
 
-**Propietaria** - Uso exclusivo del equipo autorizado. Ver [LICENSE](LICENSE).
+**Propietaria** - Uso exclusivo del equipo autorizado. Ver [LICENCIA](LICENCIA).
 
 ⚠️ Este código NO es open source.
 
