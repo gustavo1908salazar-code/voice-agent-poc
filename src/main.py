@@ -4,14 +4,15 @@ import uvicorn
 from src.services.reminder_service import reminder_service
 from src.api.routes import router
 from src.api.twilio_routes import router as twilio_router
+from src.api.vertex_voice_routes import router as vertex_voice_router
 from config.settings import settings
 
 
 # Crear aplicación FastAPI
 app = FastAPI(
     title="Voice Agent API",
-    description="API para agente de voz con Gemini",
-    version="1.0.0"
+    description="API para agente de voz con Gemini y Vertex AI",
+    version="2.0.0"
 )
 
 # Configurar CORS (para permitir requests desde frontend)
@@ -26,6 +27,7 @@ app.add_middleware(
 # Incluir rutas
 app.include_router(router, prefix="/api/v1", tags=["chat"])
 app.include_router(twilio_router, prefix="/api/v1", tags=["voice"])
+app.include_router(vertex_voice_router, prefix="/api/v1", tags=["vertex-tts"])
 
 
 @app.get("/")
@@ -44,9 +46,15 @@ async def startup_event():
     print("=" * 50)
     print("🚀 Voice Agent API iniciando...")
     print(f"📝 Logs guardándose en: {settings.log_file}")
-    print(f"🤖 Usando modelo: Gemini 1.5 Flash")
+    print(f"🤖 LLM Provider: {settings.llm_provider.upper()}")
+    if settings.llm_provider == "groq":
+        print(f"🦙 Usando Groq (Llama 3.3 70B)")
+    else:
+        print(f"🔮 Usando Gemini 2.0 Flash")
+    print(f"🎤 Voz TTS: {settings.vertex_tts_voice}")
     print(f"🌐 Servidor: http://{settings.host}:{settings.port}")
     print(f"📚 Documentación: http://{settings.host}:{settings.port}/docs")
+    print(f"🎙️  Test de voz: http://{settings.host}:{settings.port}/api/v1/tts/demo")
     
     # Iniciar servicio de recordatorios
     reminder_service.start()

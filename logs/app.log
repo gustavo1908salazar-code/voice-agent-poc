@@ -1,0 +1,200 @@
+2025-11-01 03:27:41,950 - src.utils.logger - INFO - Llamada iniciada: string
+2025-11-01 03:27:42,871 - src.utils.logger - INFO - Turn 1 - Intent: error - Confidence: 0.00
+2025-11-01 03:28:29,448 - src.utils.logger - INFO - Turn 2 - Intent: error - Confidence: 0.00
+2025-11-01 03:38:32,342 - src.utils.logger - INFO - Llamada iniciada: string
+2025-11-01 03:38:33,166 - src.utils.logger - INFO - Turn 1 - Intent: error - Confidence: 0.00
+2025-11-01 03:40:48,445 - src.utils.logger - INFO - Llamada iniciada: string
+2025-11-01 03:40:49,179 - src.utils.logger - INFO - Turn 1 - Intent: error - Confidence: 0.00
+2025-11-01 03:41:24,965 - src.utils.logger - INFO - Llamada iniciada: string
+2025-11-01 03:41:25,763 - src.utils.logger - INFO - Turn 1 - Intent: error - Confidence: 0.00
+2025-11-01 03:44:11,674 - src.utils.logger - INFO - Llamada iniciada: string
+2025-11-01 03:44:13,617 - src.utils.logger - INFO - Turn 1 - Intent: consultar_horario - Confidence: 1.00
+2025-11-01 03:44:13,617 - src.utils.logger - INFO - Llamada finalizada: string - Turnos: 1
+2025-11-01 03:45:29,602 - src.utils.logger - INFO - Llamada iniciada: test-123
+2025-11-01 03:45:30,699 - src.utils.logger - INFO - Turn 1 - Intent: consultar_pedido - Confidence: 0.95
+2025-11-01 03:46:06,667 - src.utils.logger - INFO - Turn 2 - Intent: agendar_cita - Confidence: 0.95
+2025-11-01 13:47:56,395 - src.utils.logger - INFO - Llamada iniciada: CAa0d746f0e06259641bcd895b58985968
+2025-11-01 13:48:13,143 - src.utils.logger - INFO - Turn 1 - Intent: otro - Confidence: 0.80
+2025-11-01 13:48:27,406 - src.utils.logger - INFO - Turn 2 - Intent: otro - Confidence: 0.80
+2025-11-01 13:48:27,407 - src.utils.logger - INFO - Llamada finalizada: CAa0d746f0e06259641bcd895b58985968 - Turnos: 2
+2025-11-01 13:52:30,704 - src.utils.logger - INFO - Llamada iniciada: CA62555789179a17839786e89d28cd50dd
+2025-11-01 13:52:46,185 - src.utils.logger - INFO - Turn 1 - Intent: agendar_cita - Confidence: 0.90
+2025-11-01 13:53:01,575 - src.utils.logger - INFO - Turn 2 - Intent: agendar_cita - Confidence: 0.95
+2025-11-01 13:53:13,024 - src.utils.logger - INFO - Turn 3 - Intent: agendar_cita - Confidence: 0.95
+2025-11-01 14:25:55,046 - src.utils.logger - INFO - Llamada iniciada: 2aef0c65-07c7-4b26-892f-c3065261b074
+2025-11-01 14:25:56,631 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2025-11-01 14:25:56,641 - src.utils.logger - INFO - Turn 1 - Intent: error - Confidence: 0.00
+2025-11-01 14:27:48,721 - src.utils.logger - INFO - Llamada iniciada: eed8b557-5789-4f36-a9fc-2848d42e3f8d
+2025-11-01 14:27:49,514 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 14:27:49,527 - src.utils.logger - INFO - Turn 1 - Intent: consultar_horario - Confidence: 1.00
+2025-11-01 14:29:58,352 - src.utils.logger - INFO - Llamada iniciada: CAe7c5aa63c428af502fe5fc60827bfee5
+2025-11-01 14:30:12,640 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 14:30:12,642 - src.utils.logger - INFO - Turn 1 - Intent: consultar_horario - Confidence: 1.00
+2025-11-01 14:30:29,598 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 14:30:29,600 - src.utils.logger - INFO - Turn 2 - Intent: agendar_cita - Confidence: 0.80
+2025-11-01 14:30:48,049 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 14:30:48,051 - src.utils.logger - INFO - Turn 3 - Intent: agendar_cita - Confidence: 0.80
+2025-11-01 14:30:57,960 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 14:30:57,962 - src.utils.logger - INFO - Turn 4 - Intent: agendar_cita - Confidence: 0.80
+2025-11-01 14:31:14,056 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 14:31:14,058 - src.utils.logger - INFO - Turn 5 - Intent: agendar_cita - Confidence: 0.80
+2025-11-01 14:31:30,218 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 14:31:30,221 - src.utils.logger - INFO - Turn 6 - Intent: agendar_cita - Confidence: 1.00
+2025-11-01 14:31:30,223 - src.utils.logger - INFO - Llamada finalizada: CAe7c5aa63c428af502fe5fc60827bfee5 - Turnos: 6
+2025-11-01 15:01:46,342 - src.utils.logger - INFO - Llamada iniciada: CAdec0290bed121d472e96d7bb508ab812
+2025-11-01 15:02:03,319 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 15:02:03,327 - src.utils.logger - INFO - Turn 1 - Intent: agendar_cita - Confidence: 0.80
+2025-11-01 15:02:25,349 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 15:02:25,351 - src.utils.logger - INFO - Turn 2 - Intent: agendar_cita - Confidence: 0.80
+2025-11-01 15:02:36,312 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 15:02:36,314 - src.utils.logger - INFO - Turn 3 - Intent: agendar_cita - Confidence: 1.00
+2025-11-01 15:02:36,315 - src.utils.logger - INFO - Llamada finalizada: CAdec0290bed121d472e96d7bb508ab812 - Turnos: 3
+2025-11-01 15:14:02,334 - src.utils.logger - INFO - Llamada iniciada: CA10fc841eb5f012f63d4ff365f041c7e0
+2025-11-01 15:14:18,822 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 15:14:18,823 - src.utils.logger - INFO - Turn 1 - Intent: agendar_cita - Confidence: 0.80
+2025-11-01 15:14:34,418 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 15:14:34,419 - src.utils.logger - INFO - Turn 2 - Intent: agendar_cita - Confidence: 0.90
+2025-11-01 15:14:44,096 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 15:14:44,098 - src.utils.logger - INFO - Turn 3 - Intent: agendar_cita - Confidence: 1.00
+2025-11-01 15:14:57,555 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 15:14:57,557 - src.utils.logger - INFO - Turn 4 - Intent: agendar_cita - Confidence: 0.90
+2025-11-01 15:15:09,696 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 15:15:09,697 - src.utils.logger - INFO - Turn 5 - Intent: otro - Confidence: 1.00
+2025-11-01 15:15:09,699 - src.utils.logger - INFO - Llamada finalizada: CA10fc841eb5f012f63d4ff365f041c7e0 - Turnos: 5
+2025-11-01 15:28:11,298 - src.utils.logger - INFO - Llamada iniciada: CA7d5a10020efc8070cc81ebc49a371c79
+2025-11-01 15:29:44,150 - src.utils.logger - INFO - Llamada iniciada: CA729150b2e18821a6a15acd1993279980
+2025-11-01 15:30:00,516 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 15:30:00,519 - src.utils.logger - INFO - Turn 1 - Intent: agendar_cita - Confidence: 0.80
+2025-11-01 15:30:16,652 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 15:30:16,653 - src.utils.logger - INFO - Turn 2 - Intent: agendar_cita - Confidence: 0.80
+2025-11-01 15:30:35,030 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 15:30:35,032 - src.utils.logger - INFO - Turn 3 - Intent: agendar_cita - Confidence: 0.80
+2025-11-01 15:30:50,946 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 15:30:50,948 - src.utils.logger - INFO - Turn 4 - Intent: agendar_cita - Confidence: 0.60
+2025-11-01 15:31:06,748 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 15:31:06,750 - src.utils.logger - INFO - Turn 5 - Intent: otro - Confidence: 0.20
+2025-11-01 17:07:10,047 - src.utils.logger - INFO - Llamada iniciada: CA9234918a1dd0e4cecf6e8eb9ecc8c987
+2025-11-01 17:07:26,114 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 17:07:26,121 - src.utils.logger - INFO - Turn 1 - Intent: agendar_cita - Confidence: 0.80
+2025-11-01 17:07:41,317 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 17:07:41,318 - src.utils.logger - INFO - Turn 2 - Intent: agendar_cita - Confidence: 0.80
+2025-11-01 18:35:32,556 - src.utils.logger - INFO - Llamada iniciada: CA13b85387e0918a7653bd2a5df0488357
+2025-11-01 18:35:50,606 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 18:35:50,614 - src.utils.logger - INFO - Turn 1 - Intent: consultar_horario - Confidence: 0.80
+2025-11-01 18:36:14,524 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 18:36:14,526 - src.utils.logger - INFO - Turn 2 - Intent: otro - Confidence: 0.80
+2025-11-01 18:36:35,794 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 18:36:35,796 - src.utils.logger - INFO - Turn 3 - Intent: otro - Confidence: 0.20
+2025-11-01 18:36:47,506 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 18:36:47,507 - src.utils.logger - INFO - Turn 4 - Intent: otro - Confidence: 0.80
+2025-11-01 18:37:09,024 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 18:37:09,025 - src.utils.logger - INFO - Turn 5 - Intent: otro - Confidence: 0.80
+2025-11-01 18:37:21,528 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 18:37:21,530 - src.utils.logger - INFO - Turn 6 - Intent: otro - Confidence: 0.80
+2025-11-01 18:37:46,450 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 18:37:46,451 - src.utils.logger - INFO - Turn 7 - Intent: otro - Confidence: 0.80
+2025-11-01 20:04:35,808 - src.utils.logger - INFO - Llamada iniciada: CAf71ceeef40b1ec7af810e6ad4560dc6b
+2025-11-01 20:16:03,247 - src.utils.logger - INFO - Llamada iniciada: CAb26197a958dd4c880ed4ca26e63c78e8
+2025-11-01 20:16:17,165 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 20:16:17,175 - src.utils.logger - INFO - Turn 1 - Intent: agendar_cita - Confidence: 0.80
+2025-11-01 20:16:32,985 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 20:16:32,987 - src.utils.logger - INFO - Turn 2 - Intent: agendar_cita - Confidence: 0.80
+2025-11-01 20:16:52,688 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 20:16:52,689 - src.utils.logger - INFO - Turn 3 - Intent: agendar_cita - Confidence: 0.90
+2025-11-01 20:17:05,193 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-01 20:17:05,195 - src.utils.logger - INFO - Turn 4 - Intent: agendar_cita - Confidence: 1.00
+2025-11-01 20:17:05,196 - src.utils.logger - INFO - Llamada finalizada: CAb26197a958dd4c880ed4ca26e63c78e8 - Turnos: 4
+2025-11-02 02:01:52,360 - src.utils.logger - INFO - Llamada iniciada: CA8facf23de4c0d9c9605a57085a1cf5d7
+2025-11-02 02:02:05,194 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-02 02:02:05,201 - src.utils.logger - INFO - Turn 1 - Intent: agendar_cita - Confidence: 0.80
+2025-11-02 02:02:18,901 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-02 02:02:18,903 - src.utils.logger - INFO - Turn 2 - Intent: agendar_cita - Confidence: 0.80
+2025-11-02 02:02:40,611 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-02 02:02:40,613 - src.utils.logger - INFO - Turn 3 - Intent: agendar_cita - Confidence: 0.80
+2025-11-02 02:02:50,223 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-02 02:02:50,225 - src.utils.logger - INFO - Turn 4 - Intent: agendar_cita - Confidence: 1.00
+2025-11-02 02:02:50,226 - src.utils.logger - INFO - Llamada finalizada: CA8facf23de4c0d9c9605a57085a1cf5d7 - Turnos: 4
+2025-11-03 04:13:49,999 - src.utils.logger - INFO - Llamada iniciada: CA948ba0c0de5093ee2cfcab3147cff5a8
+2025-11-03 04:14:10,119 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-03 04:14:10,126 - src.utils.logger - INFO - Turn 1 - Intent: agendar_cita - Confidence: 0.80
+2025-11-03 04:14:32,372 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-03 04:14:32,374 - src.utils.logger - INFO - Turn 2 - Intent: agendar_cita - Confidence: 0.90
+2025-11-03 04:14:47,968 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-03 04:14:47,970 - src.utils.logger - INFO - Turn 3 - Intent: agendar_cita - Confidence: 1.00
+2025-11-03 04:14:47,971 - src.utils.logger - INFO - Llamada finalizada: CA948ba0c0de5093ee2cfcab3147cff5a8 - Turnos: 3
+2025-11-04 05:51:00,912 - src.utils.logger - INFO - Llamada iniciada: CA2a4e2881a1229b3d14852efc517dcaf3
+2025-11-04 05:51:14,796 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-04 05:51:14,806 - src.utils.logger - INFO - Turn 1 - Intent: agendar_cita - Confidence: 0.80
+2025-11-04 05:51:30,757 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-04 05:51:30,758 - src.utils.logger - INFO - Turn 2 - Intent: otro - Confidence: 0.80
+2025-11-04 05:51:53,566 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-04 05:51:53,567 - src.utils.logger - INFO - Turn 3 - Intent: restablecer_pwd - Confidence: 0.80
+2025-11-04 05:52:09,326 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-04 05:52:09,327 - src.utils.logger - INFO - Turn 4 - Intent: consultar_horario - Confidence: 1.00
+2025-11-04 05:52:09,328 - src.utils.logger - INFO - Llamada finalizada: CA2a4e2881a1229b3d14852efc517dcaf3 - Turnos: 4
+2025-11-04 13:19:12,358 - src.utils.logger - INFO - Llamada iniciada: CA5eb5b2eb50f0af07c7155191d573fd57
+2025-11-04 13:19:26,058 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-04 13:19:26,073 - src.utils.logger - INFO - Turn 1 - Intent: agendar_cita - Confidence: 0.80
+2025-11-04 20:25:50,285 - src.utils.logger - INFO - Llamada iniciada: CA77380b965f8291e934b2f6e34aca2893
+2025-11-04 20:26:04,568 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-04 20:26:04,596 - src.utils.logger - INFO - Turn 1 - Intent: agendar_cita - Confidence: 0.80
+2025-11-04 20:26:22,380 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-04 20:26:22,381 - src.utils.logger - INFO - Turn 2 - Intent: agendar_cita - Confidence: 0.80
+2025-11-04 20:26:34,016 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-04 20:26:34,020 - src.utils.logger - INFO - Turn 3 - Intent: agendar_cita - Confidence: 1.00
+2025-11-04 20:26:34,021 - src.utils.logger - INFO - Llamada finalizada: CA77380b965f8291e934b2f6e34aca2893 - Turnos: 3
+2025-11-04 20:46:53,083 - src.utils.logger - INFO - Llamada iniciada: CAee6822b66034e83b0a1db6a8b787c974
+2025-11-04 20:47:41,804 - src.utils.logger - INFO - Llamada iniciada: CAd800b496d6ded9ad7cfe411952722deb
+2025-11-04 20:47:54,912 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-04 20:47:54,934 - src.utils.logger - INFO - Turn 1 - Intent: agendar_cita - Confidence: 0.80
+2025-11-04 20:48:11,178 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-04 20:48:11,180 - src.utils.logger - INFO - Turn 2 - Intent: agendar_cita - Confidence: 0.80
+2025-11-04 20:48:21,907 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-04 20:48:21,910 - src.utils.logger - INFO - Turn 3 - Intent: agendar_cita - Confidence: 1.00
+2025-11-04 20:48:21,912 - src.utils.logger - INFO - Llamada finalizada: CAd800b496d6ded9ad7cfe411952722deb - Turnos: 3
+2025-11-06 23:23:36,119 - src.utils.logger - INFO - Llamada iniciada: CA68f9092a7100e30a07e77b75b19c6e21
+2025-11-06 23:23:53,490 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-06 23:23:53,509 - src.utils.logger - INFO - Turn 1 - Intent: agendar_cita - Confidence: 0.90
+2025-11-06 23:24:08,912 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-06 23:24:08,914 - src.utils.logger - INFO - Turn 2 - Intent: agendar_cita - Confidence: 0.80
+2025-11-06 23:24:33,344 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-06 23:24:33,346 - src.utils.logger - INFO - Turn 3 - Intent: agendar_cita - Confidence: 0.80
+2025-11-06 23:24:51,781 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-06 23:24:51,783 - src.utils.logger - INFO - Turn 4 - Intent: agendar_cita - Confidence: 0.80
+2025-11-06 23:25:11,744 - src.utils.logger - INFO - Turn 5 - Intent: agendar_cita - Confidence: 0.90
+2025-11-06 23:25:27,586 - src.utils.logger - INFO - Turn 6 - Intent: agendar_cita - Confidence: 0.95
+2025-11-06 23:25:38,995 - src.utils.logger - INFO - Turn 7 - Intent: agendar_cita - Confidence: 0.95
+2025-11-06 23:25:38,996 - src.utils.logger - INFO - Llamada finalizada: CA68f9092a7100e30a07e77b75b19c6e21 - Turnos: 7
+2025-11-06 23:33:03,241 - src.utils.logger - INFO - Llamada iniciada: CA70947ac555d73fc9738a971345e78bda
+2025-11-06 23:33:20,442 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-06 23:33:20,473 - src.utils.logger - INFO - Turn 1 - Intent: agendar_cita - Confidence: 0.90
+2025-11-06 23:38:41,194 - src.utils.logger - INFO - Llamada iniciada: CAe204825df51844f575fa1f0480621629
+2025-11-06 23:38:55,894 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-06 23:38:55,909 - src.utils.logger - INFO - Turn 1 - Intent: agendar_cita - Confidence: 0.80
+2025-11-06 23:39:13,599 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-06 23:39:13,599 - src.utils.logger - INFO - Turn 2 - Intent: agendar_cita - Confidence: 0.80
+2025-11-06 23:39:24,928 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-06 23:39:24,928 - src.utils.logger - INFO - Turn 3 - Intent: agendar_cita - Confidence: 0.80
+2025-11-06 23:39:37,689 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-06 23:39:37,689 - src.utils.logger - INFO - Turn 4 - Intent: agendar_cita - Confidence: 0.90
+2025-11-06 23:39:53,231 - src.utils.logger - INFO - Turn 5 - Intent: agendar_cita - Confidence: 0.95
+2025-11-06 23:40:04,451 - src.utils.logger - INFO - Turn 6 - Intent: agendar_cita - Confidence: 0.95
+2025-11-06 23:42:48,250 - src.utils.logger - INFO - Llamada iniciada: CA981428ad468f829ab9baff0e1c14f91f
+2025-11-06 23:43:04,667 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-06 23:43:04,699 - src.utils.logger - INFO - Turn 1 - Intent: consultar_pedido - Confidence: 0.90
+2025-11-06 23:43:18,745 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-06 23:43:18,745 - src.utils.logger - INFO - Turn 2 - Intent: consultar_pedido - Confidence: 0.80
+2025-11-06 23:43:41,700 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-06 23:43:41,700 - src.utils.logger - INFO - Turn 3 - Intent: agendar_cita - Confidence: 0.80
+2025-11-06 23:43:58,444 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-06 23:43:58,444 - src.utils.logger - INFO - Turn 4 - Intent: agendar_cita - Confidence: 0.90
+2025-11-06 23:44:09,157 - src.utils.logger - INFO - Turn 5 - Intent: agendar_cita - Confidence: 0.95
+2025-11-06 23:44:09,157 - src.utils.logger - INFO - Llamada finalizada: CA981428ad468f829ab9baff0e1c14f91f - Turnos: 5
+2025-11-06 23:46:34,874 - src.utils.logger - INFO - Llamada iniciada: CA0525357b1908d3e7a267a0e636305bca
+2025-11-06 23:46:50,855 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-06 23:46:50,855 - src.utils.logger - INFO - Turn 1 - Intent: agendar_cita - Confidence: 0.80
+2025-11-06 23:47:06,553 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-06 23:47:06,553 - src.utils.logger - INFO - Turn 2 - Intent: agendar_cita - Confidence: 0.90
+2025-11-06 23:47:15,993 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-06 23:47:15,993 - src.utils.logger - INFO - Turn 3 - Intent: agendar_cita - Confidence: 1.00
+2025-11-06 23:47:16,001 - src.utils.logger - INFO - Llamada finalizada: CA0525357b1908d3e7a267a0e636305bca - Turnos: 3

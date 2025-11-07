@@ -2,14 +2,14 @@ from typing import Dict, Any, List, Optional
 import time
 from datetime import datetime
 
-from src.integrations.groq_client import groq_client
+from src.integrations.llm_client import llm_client
 from config.settings import settings
 from src.integrations.mock_crm import mock_crm
 from src.utils.logger import call_logger
 
 
 class VoiceAgent:
-    """Agente de voz que maneja la lógica conversacional completa"""
+    """Agente conversacional con LLM híbrido"""
     
     def __init__(self, call_id: str, phone_number: str = None):
         self.call_id = call_id
@@ -23,42 +23,33 @@ class VoiceAgent:
             "last_intent": None
         }
         
-        # Log inicio de llamada
         call_logger.log_call_start(self.call_id)
     
     def process_user_input(self, user_input: str) -> Dict[str, Any]:
-        """
-        Procesa la entrada del usuario y genera respuesta
-        
-        Args:
-            user_input: Texto transcrito del usuario
-            
-        Returns:
-            Dict con response (texto), action, should_transfer
-        """
+        """Procesa input del usuario y genera respuesta"""
         start_time = time.time()
         self.turn_count += 1
         
         try:
-            # 1. Agregar input del usuario al historial
             self.conversation_history.append({
                 "role": "user",
                 "content": user_input
             })
             
-            # 2. Procesar con Gemini
-            gemini_response = groq_client.process_message(
+            llm_response = llm_client.process_message(
                 user_input, 
                 self.conversation_history
             )
             
-            intent = gemini_response.get("intent")
-            entities = gemini_response.get("entities", {})
-            action = gemini_response.get("action")
-            confidence = gemini_response.get("confidence", 0.0)
+            intent = llm_response.get("intent")
+            entities = llm_response.get("entities", {})
+            action = llm_response.get("action")
+            confidence = llm_response.get("confidence", 0.0)
+            llm_used = llm_response.get("llm_used", "unknown")
             
-            # 3. Ejecutar acción si es necesario
-            final_response = gemini_response.get("response")
+            print(f"🤖 LLM: {llm_used.upper()}")
+            
+            final_response = llm_response.get("response")
             should_transfer = False
             
             if action == "query_api":
@@ -69,7 +60,6 @@ class VoiceAgent:
                 should_transfer = True
                 final_response = "Entiendo que necesitas ayuda adicional. Te voy a transferir con un asesor. Un momento por favor."
             
-            # 4. Agregar respuesta al historial
             self.conversation_history.append({
                 "role": "assistant",
                 "content": final_response
@@ -91,7 +81,6 @@ class VoiceAgent:
                 latency_ms
             )
             
-            # 7. Retornar respuesta estructurada
             return {
                 "response": final_response,
                 "intent": intent,
@@ -115,16 +104,7 @@ class VoiceAgent:
             }
     
     def _execute_api_action(self, intent: str, entities: Dict[str, Any]) -> Dict[str, Any]:
-        """
-        Ejecuta llamadas a APIs según el intent
-        
-        Args:
-            intent: Intent detectado
-            entities: Entidades extraídas
-            
-        Returns:
-            Dict con success, message, data
-        """
+        """Ejecuta llamadas a APIs según el intent"""
         try:
             if intent == "consultar_pedido":
                 order_id = entities.get("id_pedido")
@@ -214,7 +194,7 @@ class VoiceAgent:
             }
     
     def end_call(self, transferred: bool = False):
-        """Finaliza la llamada y guarda métricas"""
+        """Finaliza llamada y guarda métricas"""
         duration_sec = (datetime.now() - self.start_time).total_seconds()
         call_logger.log_call_end(
             self.call_id,
@@ -224,7 +204,7 @@ class VoiceAgent:
         )
     
     def get_conversation_summary(self) -> str:
-        """Genera resumen de la conversación para transferencia"""
+        """Genera resumen para transferencia"""
         summary_parts = [f"Resumen de llamada {self.call_id}:"]
         summary_parts.append(f"Turnos: {self.turn_count}")
         
@@ -234,7 +214,6 @@ class VoiceAgent:
         if self.context["entities"]:
             summary_parts.append(f"Datos: {self.context['entities']}")
         
-        # Últimos 2 mensajes
         if len(self.conversation_history) >= 2:
             summary_parts.append("\nÚltimos mensajes:")
             for msg in self.conversation_history[-2:]:

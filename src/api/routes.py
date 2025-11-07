@@ -5,6 +5,7 @@ import uuid
 
 from src.agents.voice_agent import VoiceAgent
 from src.integrations.mock_crm import mock_crm
+from src.integrations.llm_client import llm_client
 
 
 router = APIRouter()
@@ -123,6 +124,31 @@ async def health_check():
         "status": "healthy",
         "active_sessions": len(active_sessions)
     }
+
+
+@router.get("/llm-stats")
+async def get_llm_statistics():
+    """
+    Obtiene estadísticas de uso de LLM (Groq vs Gemini)
+    Útil para monitorear qué modelo se está usando más
+    """
+    stats = llm_client.get_stats()
+    return {
+        "message": "Estadísticas de uso de LLM",
+        "statistics": stats,
+        "info": {
+            "primary_provider": "Groq (Llama 3.3 70B)",
+            "fallback_provider": "Gemini 2.0 Flash",
+            "strategy": "Groq para casos simples, Gemini para casos complejos"
+        }
+    }
+
+
+@router.post("/llm-stats/reset")
+async def reset_llm_statistics():
+    """Resetea las estadísticas de uso de LLM"""
+    llm_client.reset_stats()
+    return {"message": "Estadísticas reseteadas"}
 
 
 # Endpoints de testing para el Mock CRM
