@@ -5,12 +5,25 @@ import uuid
 
 from src.agents.voice_agent import VoiceAgent
 from src.integrations.vertex_speech_service import vertex_speech_service
+from src.integrations.openai_speech_service import openai_speech_service
+from config.settings import settings
 
 
 router = APIRouter()
 
 call_sessions = {}
 audio_cache = {}  # {audio_id: {"text": str, "intent": str, "confidence": float}}
+
+
+# Seleccionar servicio TTS según configuración
+def get_tts_service():
+    """Retorna el servicio TTS configurado (Vertex AI u OpenAI)"""
+    provider = getattr(settings, 'tts_provider', 'openai')
+    
+    if provider == "vertex":
+        return vertex_speech_service
+    else:
+        return openai_speech_service
 
 
 @router.post("/voice/incoming")
@@ -20,17 +33,18 @@ async def handle_incoming_call(
     From: str = Form(...),
     To: str = Form(...)
 ):
-    """Webhook para llamadas entrantes con Vertex AI TTS"""
+    """Webhook para llamadas entrantes con OpenAI TTS (Nova)"""
     print(f"📞 Nueva llamada: {CallSid} desde {From}")
     
     call_sessions[CallSid] = VoiceAgent(call_id=CallSid, phone_number=From)
     response = VoiceResponse()
     
     welcome_message = (
-        "¡Hola! Soy tu asistente virtual. "
-        "Puedo ayudarte con horarios, consultar el estado de tus pedidos "
-        "y agendar o cancelar citas. "
-        "¿En qué puedo ayudarte hoy?"
+        "¡Hola! ¿Cómo estás? Soy Sofía, tu asistente virtual. "
+        "Mirá, puedo ayudarte con varias cosas: "
+        "consultar horarios, revisar el estado de tus pedidos, "
+        "o agendar y cancelar citas. "
+        "Contame, ¿en qué te puedo ayudar hoy?"
     )
     
     audio_id = str(uuid.uuid4())
@@ -50,7 +64,7 @@ async def handle_incoming_call(
         method='POST',
         language='es-CO',
         speech_timeout='auto',
-        timeout=5,
+        timeout=3,  # Reducido de 5 a 3 segundos
         hints='cita, pedido, horario, agendar, cancelar, contraseña'
     )
     
@@ -99,7 +113,7 @@ async def process_speech(
     if result["should_transfer"]:
         transfer_audio_id = str(uuid.uuid4())
         audio_cache[transfer_audio_id] = {
-            "text": "Te estoy transfiriendo con un asesor.",
+            "text": "Dale, entiendo. Te voy a pasar con uno de nuestros asesores que te puede ayudar mejor. Un momentito.",
             "intent": "transferir_humano",
             "confidence": 1.0
         }
@@ -111,7 +125,7 @@ async def process_speech(
     elif result["should_end"]:
         goodbye_audio_id = str(uuid.uuid4())
         audio_cache[goodbye_audio_id] = {
-            "text": "Gracias por comunicarte. ¡Que tengas un excelente día!",
+            "text": "Perfecto, fue un gusto ayudarte. ¡Que tengas un excelente día!",
             "intent": "despedida",
             "confidence": 1.0
         }
@@ -127,7 +141,7 @@ async def process_speech(
             method='POST',
             language='es-CO',  # Español colombiano
             speech_timeout='auto',
-            timeout=5,
+            timeout=3,  # Reducido de 5 a 3 segundos para respuestas más rápidas
             hints='cita, pedido, horario, agendar, cancelar, contraseña, sí, no, mañana, tarde'
         )
         response.append(gather)
@@ -137,7 +151,7 @@ async def process_speech(
 
 @router.get("/voice/audio/{audio_id}")
 async def serve_audio(audio_id: str):
-    """Sirve audio generado con Vertex AI TTS con emoción"""
+    """Sirve audio generado con TTS (OpenAI Nova por defecto)"""
     if audio_id not in audio_cache:
         return Response(content="Audio not found", status_code=404)
     
@@ -147,8 +161,17 @@ async def serve_audio(audio_id: str):
     confidence = audio_data.get("confidence", 0.0)
     
     try:
-        audio_bytes = vertex_speech_service.text_to_speech_with_context(text, intent, confidence)
+        # Usar servicio TTS configurado
+        tts_service = get_tts_service()
+        audio_bytes = tts_service.text_to_speech_with_context(text, intent, confidence)
         del audio_cache[audio_id]
+        
+        provider_names = {
+            openai_speech_service: "OpenAI Nova",
+            vertex_speech_service: "Vertex AI"
+        }
+        provider_name = provider_names.get(tts_service, "Unknown")
+        print(f"🎙️  Audio generado con {provider_name}")
         
         return Response(
             content=audio_bytes,

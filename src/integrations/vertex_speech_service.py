@@ -24,12 +24,12 @@ class VertexSpeechService:
             ssml_gender=texttospeech.SsmlVoiceGender.FEMALE
         )
         
-        # Audio optimizado para telefonía
+        # Audio optimizado para telefonía con volumen aumentado
         self.audio_config = texttospeech.AudioConfig(
             audio_encoding=texttospeech.AudioEncoding.MP3,
             speaking_rate=0.98,
             pitch=1.5,
-            volume_gain_db=1.0,
+            volume_gain_db=8.0,  # Aumentado de 1.0 a 8.0 dB para más volumen
             effects_profile_id=['telephony-class-application'],
             sample_rate_hertz=24000
         )
@@ -93,43 +93,43 @@ class VertexSpeechService:
             "agendar_cita": {
                 "rate": "100%",
                 "pitch": "+1st",
-                "volume": "+1dB",
+                "volume": "+3dB",  # Aumentado
                 "emphasis": "moderate"
             },
             "cancelar_cita": {
                 "rate": "95%",
                 "pitch": "0st",
-                "volume": "0dB",
+                "volume": "+2dB",  # Aumentado
                 "emphasis": "moderate"
             },
             "consultar_horario": {
                 "rate": "100%",
                 "pitch": "+0.5st",
-                "volume": "0dB",
+                "volume": "+2dB",  # Aumentado
                 "emphasis": "moderate"
             },
             "consultar_pedido": {
                 "rate": "100%",
                 "pitch": "+0.5st",
-                "volume": "0dB",
+                "volume": "+2dB",  # Aumentado
                 "emphasis": "moderate"
             },
             "transferir_humano": {
                 "rate": "95%",
                 "pitch": "0st",
-                "volume": "0dB",
+                "volume": "+2dB",  # Aumentado
                 "emphasis": "reduced"
             },
             "error": {
                 "rate": "92%",
                 "pitch": "-0.5st",
-                "volume": "0dB",
+                "volume": "+2dB",  # Aumentado
                 "emphasis": "moderate"
             },
             "neutral": {
                 "rate": "100%",
                 "pitch": "+0.5st",
-                "volume": "0dB",
+                "volume": "+2dB",  # Aumentado
                 "emphasis": "moderate"
             }
         }

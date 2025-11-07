@@ -13,6 +13,9 @@ class Settings(BaseSettings):
     # Groq (opcional)
     groq_api_key: str = Field(default="", env="GROQ_API_KEY")
     
+    # OpenAI
+    openai_api_key: str = Field(default="", env="OPENAI_API_KEY")
+    
     # Vertex AI
     vertex_location: str = Field(default="us-central1", env="VERTEX_LOCATION")
     vertex_model_name: str = Field(default="gemini-pro", env="VERTEX_MODEL_NAME")
@@ -22,6 +25,14 @@ class Settings(BaseSettings):
     vertex_tts_language_code: str = Field(default="es-ES", env="VERTEX_TTS_LANGUAGE_CODE")
     vertex_tts_speaking_rate: float = Field(default=0.98, env="VERTEX_TTS_SPEAKING_RATE")
     vertex_tts_pitch: float = Field(default=1.5, env="VERTEX_TTS_PITCH")
+    
+    # OpenAI TTS (Nova - Default)
+    openai_tts_voice: str = Field(default="nova", env="OPENAI_TTS_VOICE")
+    openai_tts_model: str = Field(default="tts-1-hd", env="OPENAI_TTS_MODEL")
+    openai_tts_speed: float = Field(default=0.95, env="OPENAI_TTS_SPEED")
+    
+    # TTS Provider (openai/vertex)
+    tts_provider: str = Field(default="vertex", env="TTS_PROVIDER")
     
     # Configuración del agente conversacional
     agent_name: str = "Sofia"  # Nombre del asistente virtual

@@ -51,7 +51,16 @@ async def startup_event():
         print(f"🦙 Usando Groq (Llama 3.3 70B)")
     else:
         print(f"🔮 Usando Gemini 2.0 Flash")
-    print(f"🎤 Voz TTS: {settings.vertex_tts_voice}")
+    
+    # Mostrar TTS configurado
+    tts_names = {
+        "openai": "OpenAI Nova",
+        "vertex": f"Vertex AI {settings.vertex_tts_voice}"
+    }
+    tts_name = tts_names.get(settings.tts_provider, settings.tts_provider)
+    print(f"🎤 TTS: {tts_name}")
+    print(f"💬 Modo: Conversacional (estilo ChatGPT)")
+    
     print(f"🌐 Servidor: http://{settings.host}:{settings.port}")
     print(f"📚 Documentación: http://{settings.host}:{settings.port}/docs")
     print(f"🎙️  Test de voz: http://{settings.host}:{settings.port}/api/v1/tts/demo")
