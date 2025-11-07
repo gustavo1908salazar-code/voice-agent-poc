@@ -1,0 +1,82 @@
+{
+  "products": [
+    {
+      "id": "PROD-001",
+      "name": "Curso Completo de Python",
+      "price": 299000,
+      "currency": "COP",
+      "category": "educacion",
+      "description": "Curso completo de Python desde cero hasta nivel avanzado, con proyectos reales",
+      "benefits": [
+        "Aprende a tu ritmo con acceso de por vida",
+        "Certificado reconocido internacionalmente",
+        "Más de 100 horas de contenido en video",
+        "Proyectos prácticos incluidos",
+        "Soporte directo con instructores"
+      ],
+      "objections_responses": {
+        "precio": "Entiendo tu preocupación. Mirá, este curso vale menos que 3 almuerzos y te puede cambiar la vida profesionalmente. Además, tenemos financiación sin intereses.",
+        "tiempo": "Dale, es totalmente a tu ritmo. Muchos estudiantes lo hacen en sus ratos libres y en 3 meses ya están trabajando como programadores.",
+        "duda": "Claro, te entiendo. ¿Te cuento que el 95% de nuestros graduados consiguieron trabajo en menos de 6 meses? Tenemos garantía de devolución si no estás satisfecho."
+      },
+      "promotion": {
+        "active": true,
+        "discount": 30,
+        "urgency": "Solo por hoy tenemos 30% de descuento",
+        "scarcity": "Quedan solo 15 cupos con este precio"
+      }
+    },
+    {
+      "id": "PROD-002",
+      "name": "Plan Gimnasio Premium",
+      "price": 150000,
+      "currency": "COP",
+      "category": "salud",
+      "description": "Membresía mensual con acceso ilimitado, entrenador personal y clases grupales",
+      "benefits": [
+        "Acceso 24/7 a todas las instalaciones",
+        "2 sesiones mensuales con entrenador personal",
+        "Clases de yoga, spinning y crossfit incluidas",
+        "App de seguimiento de progreso",
+        "Primera semana gratis para probar"
+      ],
+      "objections_responses": {
+        "precio": "Perfecto, entiendo. Mirá, son solo 5.000 pesos al día. Menos que un café. ¿No vale tu salud eso?",
+        "tiempo": "Te entiendo, todos estamos ocupados. Por eso tenemos horarios de 5 AM a 11 PM. Incluso 30 minutos al día hacen la diferencia.",
+        "duda": "Dale, por eso te ofrecemos la primera semana gratis. Ven, prueba, y si no te gusta, no hay compromiso."
+      },
+      "promotion": {
+        "active": true,
+        "discount": 20,
+        "urgency": "Matricúlate hoy y te regalamos el primer mes a mitad de precio",
+        "scarcity": "Solo hasta fin de mes"
+      }
+    },
+    {
+      "id": "PROD-003",
+      "name": "Software CRM Empresarial",
+      "price": 890000,
+      "currency": "COP",
+      "category": "software",
+      "description": "Sistema de gestión de clientes con inteligencia artificial para automatizar ventas",
+      "benefits": [
+        "Aumenta tus ventas en promedio 40%",
+        "Automatización completa de seguimientos",
+        "Informes y analíticas en tiempo real",
+        "Integración con WhatsApp y redes sociales",
+        "Soporte técnico 24/7"
+      ],
+      "objections_responses": {
+        "precio": "Entiendo que es una inversión. Pero mirá, nuestros clientes recuperan esta inversión en menos de 2 meses con el aumento en ventas.",
+        "complejidad": "Dale, es súper intuitivo. Incluye capacitación completa para tu equipo y en una semana están operando al 100%.",
+        "duda": "Perfecto, te propongo algo: hacemos una demo personalizada con tus datos reales. Sin compromiso. ¿Te parece?"
+      },
+      "promotion": {
+        "active": true,
+        "discount": 15,
+        "urgency": "Contrata este mes y te regalamos 3 meses adicionales de soporte premium",
+        "scarcity": "Oferta válida solo para las próximas 20 empresas"
+      }
+    }
+  ]
+}

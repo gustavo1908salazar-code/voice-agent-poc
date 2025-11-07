@@ -5,6 +5,7 @@ from src.services.reminder_service import reminder_service
 from src.api.routes import router
 from src.api.twilio_routes import router as twilio_router
 from src.api.vertex_voice_routes import router as vertex_voice_router
+from src.api.sales_routes import router as sales_router
 from config.settings import settings
 
 
@@ -28,6 +29,7 @@ app.add_middleware(
 app.include_router(router, prefix="/api/v1", tags=["chat"])
 app.include_router(twilio_router, prefix="/api/v1", tags=["voice"])
 app.include_router(vertex_voice_router, prefix="/api/v1", tags=["vertex-tts"])
+app.include_router(sales_router, prefix="/api/v1", tags=["sales"])
 
 
 @app.get("/")

@@ -22,19 +22,26 @@ class HybridLLMClient:
             "complex_cases": 0
         }
     
-    def process_message(self, user_message: str, conversation_history: list = None) -> Dict[str, Any]:
-        """Procesa mensaje con el proveedor más adecuado"""
+    def process_message(self, user_message: str, conversation_history: list = None, mode: str = "support") -> Dict[str, Any]:
+        """
+        Procesa mensaje con el proveedor más adecuado
+        
+        Args:
+            user_message: Mensaje del usuario
+            conversation_history: Historial previo
+            mode: "support" (soporte) o "sales" (ventas)
+        """
         
         is_complex = self._is_complex_case(user_message, conversation_history)
         
         if is_complex and self.use_gemini_for_complex and settings.gemini_api_key:
             print("🔮 Caso complejo → Gemini")
-            return self._use_gemini(user_message, conversation_history, reason="complex")
+            return self._use_gemini(user_message, conversation_history, mode=mode, reason="complex")
         
         if settings.groq_api_key and self.primary_provider == "groq":
             try:
-                print("🦙 Usando Groq (Llama 3.3 70B)")
-                result = groq_client.process_message(user_message, conversation_history)
+                print(f"🦙 Usando Groq (Llama 3.3 70B) - Modo: {mode}")
+                result = groq_client.process_message(user_message, conversation_history, mode=mode)
                 self.stats["groq_calls"] += 1
                 result["llm_used"] = "groq"
                 return result
@@ -43,16 +50,16 @@ class HybridLLMClient:
                 print(f"⚠️  Groq falló: {e}")
                 self.stats["groq_errors"] += 1
                 print("🔄 Fallback a Gemini...")
-                return self._use_gemini(user_message, conversation_history, reason="fallback")
+                return self._use_gemini(user_message, conversation_history, mode=mode, reason="fallback")
         
         else:
             print("🔮 Usando Gemini")
-            return self._use_gemini(user_message, conversation_history, reason="primary")
+            return self._use_gemini(user_message, conversation_history, mode=mode, reason="primary")
     
-    def _use_gemini(self, user_message: str, conversation_history: list, reason: str) -> Dict[str, Any]:
+    def _use_gemini(self, user_message: str, conversation_history: list, mode: str = "support", reason: str = "primary") -> Dict[str, Any]:
         """Procesa con Gemini"""
         try:
-            result = gemini_client.process_message(user_message, conversation_history)
+            result = gemini_client.process_message(user_message, conversation_history, mode=mode)
             self.stats["gemini_calls"] += 1
             
             if reason == "complex":

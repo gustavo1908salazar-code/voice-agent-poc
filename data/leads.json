@@ -1,0 +1,78 @@
+{
+  "leads": [
+    {
+      "id": "LEAD-001",
+      "name": "Gustavo",
+      "phone": "+573137148566",
+      "status": "interesado",
+      "interest_product": "PROD-001",
+      "source": "facebook_ads",
+      "call_history": [
+        {
+          "date": "2025-11-07T17:33:51.376144",
+          "duration": 30,
+          "outcome": "no_interesado",
+          "notes": "Etapa final: opening, Interés: 2/10"
+        },
+        {
+          "date": "2025-11-07T17:52:00.239740",
+          "duration": 120,
+          "outcome": "interesado",
+          "notes": "Etapa final: presentation, Interés: 6/10"
+        },
+        {
+          "date": "2025-11-07T17:55:56.162965",
+          "duration": 120,
+          "outcome": "interesado",
+          "notes": "Etapa final: presentation, Interés: 6/10"
+        }
+      ],
+      "notes": "Interesado en aprender programación para cambio de carrera",
+      "created_at": "2025-11-07T10:00:00",
+      "last_contact": "2025-11-07T17:55:56.162965"
+    },
+    {
+      "id": "LEAD-002",
+      "name": "Carlos Ramírez",
+      "phone": "+573009876543",
+      "status": "contactado",
+      "interest_product": "PROD-002",
+      "source": "referido",
+      "call_history": [
+        {
+          "date": "2025-11-06T15:30:00",
+          "duration": 180,
+          "outcome": "interesado",
+          "notes": "Pidió tiempo para pensarlo"
+        }
+      ],
+      "notes": "Quiere ponerse en forma. Preocupado por el tiempo",
+      "created_at": "2025-11-05T14:20:00"
+    },
+    {
+      "id": "LEAD-003",
+      "name": "Diego",
+      "phone": "+573137461134",
+      "status": "interesado",
+      "interest_product": "PROD-001",
+      "source": "referido",
+      "call_history": [
+        {
+          "date": "2025-11-07T17:42:55.058036",
+          "duration": 60,
+          "outcome": "no_interesado",
+          "notes": "Etapa final: opening, Interés: 2/10"
+        },
+        {
+          "date": "2025-11-07T17:48:20.082606",
+          "duration": 120,
+          "outcome": "interesado",
+          "notes": "Etapa final: presentation, Interés: 7/10"
+        }
+      ],
+      "notes": "Prueba de llamada saliente",
+      "created_at": "2025-11-07T17:35:00",
+      "last_contact": "2025-11-07T17:48:20.082606"
+    }
+  ]
+}

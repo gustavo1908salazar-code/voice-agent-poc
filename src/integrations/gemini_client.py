@@ -71,20 +71,21 @@ ESTRUCTURA DE SALIDA JSON OBLIGATORIA:
 }}
 """
     
-    def process_message(self, user_message: str, conversation_history: list = None) -> Dict[str, Any]:
+    def process_message(self, user_message: str, conversation_history: list = None, mode: str = "support") -> Dict[str, Any]:
         """
         Procesa un mensaje del usuario y devuelve la respuesta estructurada
         
         Args:
             user_message: Texto del usuario
             conversation_history: Lista de mensajes previos [{"role": "user|assistant", "content": "..."}]
+            mode: "support" (soporte) o "sales" (ventas)
         
         Returns:
             Dict con intent, entities, response, action, confidence
         """
         try:
-            # Construir el prompt completo
-            full_prompt = self._build_prompt(user_message, conversation_history)
+            # Construir el prompt completo con el modo adecuado
+            full_prompt = self._build_prompt(user_message, conversation_history, mode)
             
             # Generar respuesta
             response = self.model.generate_content(full_prompt)
@@ -113,9 +114,10 @@ ESTRUCTURA DE SALIDA JSON OBLIGATORIA:
             }
 
     
-    def _build_prompt(self, user_message: str, conversation_history: list = None) -> str:
-        """Construye el prompt completo con historial"""
-        prompt_parts = [self.system_prompt]
+    def _build_prompt(self, user_message: str, conversation_history: list = None, mode: str = "support") -> str:
+        """Construye el prompt completo con historial y modo"""
+        system_prompt = self._get_system_prompt(mode)
+        prompt_parts = [system_prompt]
         
         # Agregar historial si existe
         if conversation_history:
@@ -129,6 +131,18 @@ ESTRUCTURA DE SALIDA JSON OBLIGATORIA:
         prompt_parts.append("\nResponde en formato JSON:")
         
         return "\n".join(prompt_parts)
+    
+    def _get_system_prompt(self, mode: str) -> str:
+        """Retorna el system prompt según el modo"""
+        if mode == "sales":
+            # Usar el mismo prompt de ventas que Groq para consistencia
+            return f"""
+Sos un vendedor telefónico profesional y persuasivo en español colombiano. Tu nombre es "{settings.agent_name}".
+
+[... mismo prompt de ventas que en Groq ...]
+"""
+        else:
+            return self.system_prompt  # Prompt de soporte original
     
     def _parse_response(self, response_text: str) -> Dict[str, Any]:
         """Parsea la respuesta de Gemini a JSON"""

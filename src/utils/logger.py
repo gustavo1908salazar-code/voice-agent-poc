@@ -86,3 +86,39 @@ class CallLogger:
 
 # Instancia global del logger
 call_logger = CallLogger()
+
+
+# Función helper para compatibilidad con sales_agent
+def log_call_event(call_id: str, event_type: str, data: Dict[str, Any] = None):
+    """
+    Función genérica para registrar eventos de llamadas
+    Compatible con el sistema de ventas
+    """
+    if event_type == "call_start":
+        call_logger.log_call_start(call_id, data)
+    elif event_type == "turn":
+        call_logger.log_turn(
+            call_id=call_id,
+            turn=data.get("turn", 0),
+            user_input=data.get("user_input", ""),
+            intent=data.get("stage", "unknown"),
+            confidence=data.get("interest_level", 0) / 10,  # Convertir a 0-1
+            response=data.get("response", ""),
+            latency_ms=0
+        )
+    elif event_type == "call_end":
+        call_logger.log_call_end(
+            call_id=call_id,
+            total_turns=data.get("total_turns", 0),
+            duration_sec=data.get("total_turns", 0) * 30,  # Estimación
+            transferred=False
+        )
+    else:
+        # Log genérico
+        entry = {
+            "timestamp": datetime.now().isoformat(),
+            "event": event_type,
+            "call_id": call_id,
+            "data": data or {}
+        }
+        call_logger._write_json(entry)
