@@ -1,0 +1,247 @@
+{
+  "equipos": {
+    "ia": {
+      "nombre": "Equipo IA",
+      "color": "#4F46E5",
+      "icono": "🤖",
+      "tareas_rutinarias": [
+        {
+          "id": "ia-1",
+          "titulo": "Monitorear precisión de modelos LLM",
+          "descripcion": "Revisar métricas de confidence y latency de Groq y Gemini",
+          "frecuencia": "Diaria",
+          "responsable": "Equipo IA",
+          "completado": false,
+          "prioridad": "alta"
+        },
+        {
+          "id": "ia-2",
+          "titulo": "Optimizar prompts del agente de ventas",
+          "descripcion": "Ajustar prompts según feedback de llamadas",
+          "frecuencia": "Semanal",
+          "responsable": "Equipo IA",
+          "completado": false,
+          "prioridad": "media"
+        },
+        {
+          "id": "ia-3",
+          "titulo": "Revisar logs de errores de reconocimiento",
+          "descripcion": "Analizar casos donde el STT falló o tuvo baja confianza",
+          "frecuencia": "Diaria",
+          "responsable": "Equipo IA",
+          "completado": false,
+          "prioridad": "alta"
+        },
+        {
+          "id": "ia-4",
+          "titulo": "Actualizar base de conocimiento de productos",
+          "descripcion": "Mantener actualizado el catálogo para respuestas precisas",
+          "frecuencia": "Semanal",
+          "responsable": "Equipo IA",
+          "completado": false,
+          "prioridad": "media"
+        },
+        {
+          "id": "ia-5",
+          "titulo": "Testing de nuevos modelos TTS",
+          "descripcion": "Evaluar calidad de voz y naturalidad en español colombiano",
+          "frecuencia": "Mensual",
+          "responsable": "Equipo IA",
+          "completado": false,
+          "prioridad": "baja"
+        },
+        {
+          "id": "ia-6",
+          "titulo": "Backup de modelos y configuraciones",
+          "descripcion": "Respaldar configuraciones de prompts y parámetros de modelos",
+          "frecuencia": "Semanal",
+          "responsable": "Equipo IA",
+          "completado": false,
+          "prioridad": "media"
+        }
+      ],
+      "metricas": {
+        "modelo_primario": "Groq (Llama 3.3 70B)",
+        "modelo_fallback": "Gemini 2.0 Flash",
+        "precision_promedio": "92%",
+        "latencia_promedio": "450ms",
+        "tasa_error": "3.2%"
+      }
+    },
+    "ventas": {
+      "nombre": "Equipo Ventas",
+      "color": "#10B981",
+      "icono": "💼",
+      "tareas_rutinarias": [
+        {
+          "id": "ventas-1",
+          "titulo": "Revisar leads del día",
+          "descripcion": "Analizar nuevos leads y priorizar seguimientos",
+          "frecuencia": "Diaria",
+          "responsable": "Equipo Ventas",
+          "completado": false,
+          "prioridad": "alta"
+        },
+        {
+          "id": "ventas-2",
+          "titulo": "Seguimiento de llamadas pendientes",
+          "descripcion": "Contactar leads con estado 'seguimiento_requerido'",
+          "frecuencia": "Diaria",
+          "responsable": "Equipo Ventas",
+          "completado": false,
+          "prioridad": "alta"
+        },
+        {
+          "id": "ventas-3",
+          "titulo": "Actualizar estado de leads en CRM",
+          "descripcion": "Sincronizar estados y notas de conversaciones",
+          "frecuencia": "Diaria",
+          "responsable": "Equipo Ventas",
+          "completado": false,
+          "prioridad": "media"
+        },
+        {
+          "id": "ventas-4",
+          "titulo": "Reportar conversiones semanales",
+          "descripcion": "Generar reporte de ventas cerradas y pipeline",
+          "frecuencia": "Semanal",
+          "responsable": "Equipo Ventas",
+          "completado": false,
+          "prioridad": "media"
+        },
+        {
+          "id": "ventas-5",
+          "titulo": "Revisar objeciones comunes",
+          "descripcion": "Analizar transcripciones para mejorar manejo de objeciones",
+          "frecuencia": "Semanal",
+          "responsable": "Equipo Ventas",
+          "completado": false,
+          "prioridad": "alta"
+        },
+        {
+          "id": "ventas-6",
+          "titulo": "Coordinar citas agendadas",
+          "descripcion": "Confirmar citas y preparar información para reuniones",
+          "frecuencia": "Diaria",
+          "responsable": "Equipo Ventas",
+          "completado": false,
+          "prioridad": "alta"
+        },
+        {
+          "id": "ventas-7",
+          "titulo": "Actualizar precios y promociones",
+          "descripcion": "Mantener actualizado el catálogo de productos en el sistema",
+          "frecuencia": "Semanal",
+          "responsable": "Equipo Ventas",
+          "completado": false,
+          "prioridad": "media"
+        }
+      ],
+      "metricas": {
+        "leads_activos": 156,
+        "conversion_rate": "18.5%",
+        "llamadas_dia": 45,
+        "ticket_promedio": "$2,450 COP",
+        "seguimientos_pendientes": 23
+      }
+    },
+    "admin": {
+      "nombre": "Equipo Admin",
+      "color": "#F59E0B",
+      "icono": "⚙️",
+      "tareas_rutinarias": [
+        {
+          "id": "admin-1",
+          "titulo": "Monitorear salud del sistema",
+          "descripcion": "Revisar uptime, CPU, memoria y logs de errores",
+          "frecuencia": "Diaria",
+          "responsable": "Equipo Admin",
+          "completado": false,
+          "prioridad": "alta"
+        },
+        {
+          "id": "admin-2",
+          "titulo": "Revisar costos de APIs",
+          "descripcion": "Monitorear gastos de Twilio, OpenAI, Groq y Google Cloud",
+          "frecuencia": "Diaria",
+          "responsable": "Equipo Admin",
+          "completado": false,
+          "prioridad": "media"
+        },
+        {
+          "id": "admin-3",
+          "titulo": "Backup de bases de datos",
+          "descripcion": "Respaldar leads.json, appointments.json y logs",
+          "frecuencia": "Diaria",
+          "responsable": "Equipo Admin",
+          "completado": false,
+          "prioridad": "alta"
+        },
+        {
+          "id": "admin-4",
+          "titulo": "Actualizar certificados SSL",
+          "descripcion": "Verificar validez de certificados y renovar si es necesario",
+          "frecuencia": "Mensual",
+          "responsable": "Equipo Admin",
+          "completado": false,
+          "prioridad": "media"
+        },
+        {
+          "id": "admin-5",
+          "titulo": "Revisar seguridad y accesos",
+          "descripcion": "Auditar logs de acceso y revisar permisos de usuarios",
+          "frecuencia": "Semanal",
+          "responsable": "Equipo Admin",
+          "completado": false,
+          "prioridad": "alta"
+        },
+        {
+          "id": "admin-6",
+          "titulo": "Actualizar dependencias del sistema",
+          "descripcion": "Revisar y actualizar paquetes de Python según seguridad",
+          "frecuencia": "Mensual",
+          "responsable": "Equipo Admin",
+          "completado": false,
+          "prioridad": "media"
+        },
+        {
+          "id": "admin-7",
+          "titulo": "Limpiar logs antiguos",
+          "descripcion": "Archivar o eliminar logs con más de 90 días",
+          "frecuencia": "Mensual",
+          "responsable": "Equipo Admin",
+          "completado": false,
+          "prioridad": "baja"
+        },
+        {
+          "id": "admin-8",
+          "titulo": "Generar reporte de incidentes",
+          "descripcion": "Documentar downtime, errores críticos y resoluciones",
+          "frecuencia": "Semanal",
+          "responsable": "Equipo Admin",
+          "completado": false,
+          "prioridad": "media"
+        }
+      ],
+      "metricas": {
+        "uptime": "99.8%",
+        "costo_mensual_apis": "$485 USD",
+        "almacenamiento_usado": "2.3 GB",
+        "incidentes_mes": 2,
+        "tiempo_respuesta_api": "120ms"
+      }
+    }
+  },
+  "planeacion_estrategica": {
+    "vision": "",
+    "objetivos_trimestre": [],
+    "proyectos_especiales": [],
+    "notas_manager": ""
+  },
+  "metricas_generales": {
+    "total_llamadas_mes": 1245,
+    "satisfaccion_cliente": "4.3/5",
+    "revenue_mensual": "$3,045,000 COP",
+    "crecimiento_mensual": "+12.5%"
+  }
+}

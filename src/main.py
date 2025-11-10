@@ -1,11 +1,14 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 import uvicorn
+from pathlib import Path
 from src.services.reminder_service import reminder_service
 from src.api.routes import router
 from src.api.twilio_routes import router as twilio_router
 from src.api.vertex_voice_routes import router as vertex_voice_router
 from src.api.sales_routes import router as sales_router
+from src.api.dashboard_routes import router as dashboard_router
 from config.settings import settings
 
 
@@ -30,6 +33,11 @@ app.include_router(router, prefix="/api/v1", tags=["chat"])
 app.include_router(twilio_router, prefix="/api/v1", tags=["voice"])
 app.include_router(vertex_voice_router, prefix="/api/v1", tags=["vertex-tts"])
 app.include_router(sales_router, prefix="/api/v1", tags=["sales"])
+app.include_router(dashboard_router, tags=["dashboard"])
+
+# Montar archivos estáticos
+static_path = Path(__file__).parent.parent / "static"
+app.mount("/static", StaticFiles(directory=str(static_path)), name="static")
 
 
 @app.get("/")
@@ -38,7 +46,8 @@ async def root():
     return {
         "message": "Voice Agent API está funcionando",
         "docs": "/docs",
-        "health": "/api/v1/health"
+        "health": "/api/v1/health",
+        "dashboard": "/api/v1/dashboard"
     }
 
 
@@ -65,6 +74,7 @@ async def startup_event():
     
     print(f"🌐 Servidor: http://{settings.host}:{settings.port}")
     print(f"📚 Documentación: http://{settings.host}:{settings.port}/docs")
+    print(f"🎯 Dashboard Manager: http://{settings.host}:{settings.port}/api/v1/dashboard")
     print(f"🎙️  Test de voz: http://{settings.host}:{settings.port}/api/v1/tts/demo")
     
     # Iniciar servicio de recordatorios
