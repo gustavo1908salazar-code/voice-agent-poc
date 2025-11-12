@@ -8,6 +8,9 @@ class GroqClient:
     """Cliente para interactuar con la API de Groq"""
     
     def __init__(self):
+        if not settings.groq_api_key:
+            raise ValueError("GROQ_API_KEY no está configurada")
+        
         # Configurar Groq con la API key
         self.client = Groq(api_key=settings.groq_api_key)
         
@@ -255,5 +258,11 @@ ESTRUCTURA DE SALIDA JSON OBLIGATORIA (response siempre en español):
             }
 
 
-# Instancia global del cliente
-groq_client = GroqClient()
+# Instancia global del cliente (lazy initialization)
+groq_client = None
+if settings.groq_api_key:
+    try:
+        groq_client = GroqClient()
+    except Exception as e:
+        print(f"⚠️  No se pudo inicializar Groq client: {e}")
+        groq_client = None

@@ -189,5 +189,11 @@ Sos un vendedor telefónico profesional y persuasivo en español colombiano. Tu 
             }
 
 
-# Instancia global del cliente
-gemini_client = GeminiClient()
+# Instancia global del cliente (lazy initialization)
+gemini_client = None
+if settings.gemini_api_key:
+    try:
+        gemini_client = GeminiClient()
+    except Exception as e:
+        print(f"⚠️  No se pudo inicializar Gemini client: {e}")
+        gemini_client = None

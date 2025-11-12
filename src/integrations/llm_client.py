@@ -38,7 +38,7 @@ class HybridLLMClient:
             print("🔮 Caso complejo → Gemini")
             return self._use_gemini(user_message, conversation_history, mode=mode, reason="complex")
         
-        if settings.groq_api_key and self.primary_provider == "groq":
+        if settings.groq_api_key and self.primary_provider == "groq" and groq_client is not None:
             try:
                 print(f"🦙 Usando Groq (Llama 3.3 70B) - Modo: {mode}")
                 result = groq_client.process_message(user_message, conversation_history, mode=mode)
@@ -58,6 +58,10 @@ class HybridLLMClient:
     
     def _use_gemini(self, user_message: str, conversation_history: list, mode: str = "support", reason: str = "primary") -> Dict[str, Any]:
         """Procesa con Gemini"""
+        if gemini_client is None:
+            print("❌ Gemini client no está inicializado")
+            return self._get_fallback_response(mode)
+        
         try:
             result = gemini_client.process_message(user_message, conversation_history, mode=mode)
             self.stats["gemini_calls"] += 1
@@ -71,16 +75,25 @@ class HybridLLMClient:
             
         except Exception as e:
             print(f"❌ Error crítico: Gemini falló: {e}")
-            return {
-                "intent": "error",
-                "entities": {},
-                "response": "Disculpa, tengo problemas técnicos. ¿Podrías intentar más tarde?",
-                "action": "transfer_human",
-                "confidence": 0.0,
-                "needs_more_info": False,
-                "llm_used": "none",
-                "error": str(e)
-            }
+            return self._get_fallback_response(mode, str(e))
+    
+    def _get_fallback_response(self, mode: str, error: str = "") -> Dict[str, Any]:
+        """Respuesta de fallback cuando todos los LLMs fallan"""
+        if mode == "sales":
+            response = "Disculpá, me trabé un segundo. Contame, ¿te interesa que te explique más sobre el producto?"
+        else:
+            response = "Disculpa, tengo problemas técnicos en este momento. ¿Podrías intentar más tarde?"
+        
+        return {
+            "intent": "error" if mode != "sales" else "opening",
+            "entities": {},
+            "response": response,
+            "action": "continue" if mode == "sales" else "transfer_human",
+            "confidence": 0.0,
+            "needs_more_info": True if mode == "sales" else False,
+            "llm_used": "none",
+            "error": error
+        }
     
     def _is_complex_case(self, user_message: str, conversation_history: list = None) -> bool:
         """Detecta casos complejos: mensaje largo, múltiples preguntas, contexto extenso"""
