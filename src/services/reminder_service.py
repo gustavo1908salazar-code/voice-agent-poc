@@ -13,10 +13,16 @@ class ReminderService:
     """Servicio para enviar recordatorios de citas"""
     
     def __init__(self):
-        self.twilio_client = Client(
-            settings.twilio_account_sid,
-            settings.twilio_auth_token
-        )
+        # Inicializar cliente de Twilio solo si las credenciales están disponibles
+        self.twilio_client = None
+        if settings.twilio_account_sid and settings.twilio_auth_token:
+            try:
+                self.twilio_client = Client(
+                    settings.twilio_account_sid,
+                    settings.twilio_auth_token
+                )
+            except Exception as e:
+                print(f"⚠️  No se pudo inicializar Twilio client: {e}")
         self.running = False
         self.thread = None
     
@@ -30,6 +36,10 @@ class ReminderService:
             fecha: Fecha de la cita
             horario: Horario de la cita
         """
+        if not self.twilio_client:
+            print("⚠️  Twilio client no disponible. Ignorando recordatorio.")
+            return False
+            
         try:
             print(f"📞 Haciendo llamada de recordatorio a {phone_number} para cita {cita_id}")
             
@@ -117,5 +127,11 @@ class ReminderService:
         self.check_reminders()
 
 
-# Instancia global
-reminder_service = ReminderService()
+# Instancia global (lazy initialization)
+reminder_service = None
+if settings.twilio_account_sid and settings.twilio_auth_token:
+    try:
+        reminder_service = ReminderService()
+    except Exception as e:
+        print(f"⚠️  No se pudo inicializar reminder service: {e}")
+        reminder_service = None

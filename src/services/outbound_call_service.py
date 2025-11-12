@@ -166,5 +166,11 @@ class OutboundCallService:
             }
 
 
-# Instancia global
-outbound_call_service = OutboundCallService()
+# Instancia global (lazy initialization)
+outbound_call_service = None
+if settings.twilio_account_sid and settings.twilio_auth_token:
+    try:
+        outbound_call_service = OutboundCallService()
+    except Exception as e:
+        print(f"⚠️  No se pudo inicializar outbound call service: {e}")
+        outbound_call_service = None

@@ -22,29 +22,17 @@ Agente de voz IA para llamadas en español colombiano. Gestiona citas, consultas
 
 - 🇨🇴 Optimizado para modismos colombianos (mirá, dale, listo)
 
+# Voice Agent POC 🎙️
 - 📞 Integración Twilio para llamadas entrantes/salientes
 
 - 💼 Sistema de ventas outbound con AIDA persuasivo
 
 - 📊 Logs estructurados con métricas de latencia y confianza## ✨ Características
 
-
-
-## 🚀 Setup (Ubuntu/Linux)## Stack[![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://www.python.org/downloads/)
-
-
-
 ### 1. Instalar dependencias del sistema- 🗣️ OpenAI TTS (Nova) - Voz natural con control de velocidad/volumen
 
 
-
-```bash- 🧠 LLM híbrido: Groq (Llama 3.3 70B) + Gemini para casos complejos[![FastAPI](https://img.shields.io/badge/FastAPI-0.104-green.svg)](https://fastapi.tiangolo.com/)
-
-sudo apt update
-
 sudo apt install python3.11 python3.11-venv python3-pip git -y- 🇨🇴 Optimizado para español colombiano (mirá, dale, listo)
-
-```
 
 - 📞 Integración con Twilio para telefonía- FastAPI + Twilio[![License](https://img.shields.io/badge/License-Proprietary-red.svg)](LICENSE)
 
@@ -56,7 +44,6 @@ sudo apt install python3.11 python3.11-venv python3-pip git -y- 🇨🇴 Optimiz
 
 git clone https://github.com/gustavo1908salazar-code/voice-agent-poc.git- 📊 Logs estructurados y métricas LLM- LLMs: Groq (Llama 3.3 70B) / Gemini
 
-cd voice-agent-poc
 
 ```
 
@@ -66,7 +53,6 @@ cd voice-agent-poc
 
 
 
-```bash
 
 python3.11 -m venv voice_venv
 
@@ -104,8 +90,6 @@ nano .env
 
 Completa las siguientes claves:```powershell```bash- 📞 Integración con Twilio para telefonía
 
-
-
 ```envgit clone https://github.com/gustavo1908salazar-code/voice-agent-poc.git
 
 # APIs (obligatorias)
@@ -124,7 +108,6 @@ TWILIO_PHONE_NUMBER=+1234567890.\voice_venv\Scripts\Activate.ps1cd voice-agent-p
 
 # Google Cloud (opcional si usas TTS_PROVIDER=vertex)pip install -r requirements.txt
 
-GEMINI_API_KEY=xxxxxxxxxxxxx
 
 GOOGLE_CLOUD_PROJECT=your-project-id```python -m venv voice_venv
 
@@ -132,11 +115,8 @@ GOOGLE_APPLICATION_CREDENTIALS=data/credentials.json
 
 
 
-# Configuración
 
 TTS_PROVIDER=openai**Linux/Mac:**.\voice_venv\Scripts\Activate.ps1## 🚀 Setup
-
-```
 
 ```bash
 
@@ -145,13 +125,11 @@ TTS_PROVIDER=openai**Linux/Mac:**.\voice_venv\Scripts\Activate.ps1## 🚀 Setup
 - Groq: https://console.groq.com/ (gratuito)git clone https://github.com/gustavo1908salazar-code/voice-agent-poc.gitpip install -r requirements.txt
 
 - OpenAI: https://platform.openai.com/api-keys
-
 - Twilio: https://www.twilio.com/consolecd voice-agent-poc
 
 
 
 ### 6. Ejecutar servidorpython3 -m venv voice_venv```### Requisitos
-
 
 
 **Modo simple:**source voice_venv/bin/activate
@@ -166,12 +144,6 @@ python run.pypip install -r requirements.txt
 
 **Con túnel automático (para desarrollo con Twilio):**
 
-```bash**`.env`** (copia de `.env.example`):- Python 3.11+
-
-chmod +x start_server.sh
-
-./start_server.sh### Configurar Google Cloud (Opcional)
-
 ```
 
 ```env- Cuentas: [Twilio](https://www.twilio.com/), [Groq](https://console.groq.com/) (gratuita), [OpenAI](https://platform.openai.com/), [Google Cloud](https://console.cloud.google.com/)
@@ -181,9 +153,6 @@ Servidor disponible en: http://localhost:8000
 ```bash
 
 ### 7. Exponer webhooks (Desarrollo)
-
-gcloud auth application-default loginGROQ_API_KEY=xxx
-
 Para que Twilio pueda comunicarse con tu servidor local:
 
 gcloud services enable texttospeech.googleapis.com speech.googleapis.com aiplatform.googleapis.com

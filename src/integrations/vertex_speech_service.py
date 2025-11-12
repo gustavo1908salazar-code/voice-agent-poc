@@ -277,4 +277,11 @@ class VertexSpeechService:
             return []
 
 
-vertex_speech_service = VertexSpeechService()
+# Instancia global (lazy initialization)
+vertex_speech_service = None
+if settings.google_cloud_project:
+    try:
+        vertex_speech_service = VertexSpeechService()
+    except Exception as e:
+        print(f"⚠️  No se pudo inicializar Vertex speech service: {e}")
+        vertex_speech_service = None

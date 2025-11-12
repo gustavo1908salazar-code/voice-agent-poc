@@ -67,8 +67,12 @@ async def startup_event():
     print(f"📚 Documentación: http://{settings.host}:{settings.port}/docs")
     print(f"🎙️  Test de voz: http://{settings.host}:{settings.port}/api/v1/tts/demo")
     
-    # Iniciar servicio de recordatorios
-    reminder_service.start()
+    # Iniciar servicio de recordatorios si está disponible
+    if reminder_service:
+        reminder_service.start()
+        print("⏰ Servicio de recordatorios iniciado")
+    else:
+        print("⚠️  Servicio de recordatorios no disponible (credenciales Twilio faltantes)")
     
     print("=" * 50)
 
@@ -76,7 +80,8 @@ async def startup_event():
 @app.on_event("shutdown")
 async def shutdown_event():
     """Evento al cerrar la aplicación"""
-    reminder_service.stop()
+    if reminder_service:
+        reminder_service.stop()
     print("\n👋 Voice Agent API cerrando...")
 
 

@@ -6,8 +6,8 @@ class Settings(BaseSettings):
     """Configuración de la aplicación"""
     
     # Google Cloud & Gemini
-    gemini_api_key: str = Field(..., env="GEMINI_API_KEY")
-    google_cloud_project: str = Field(..., env="GOOGLE_CLOUD_PROJECT")
+    gemini_api_key: str = Field(default="", env="GEMINI_API_KEY")  # Opcional en Cloud Run
+    google_cloud_project: str = Field(default="voice-agent-poc-2024", env="GOOGLE_CLOUD_PROJECT")
     google_application_credentials: str = Field(default="", env="GOOGLE_APPLICATION_CREDENTIALS")
     
     # Groq (opcional)
@@ -45,9 +45,9 @@ class Settings(BaseSettings):
     use_gemini_for_complex: bool = True  # Usar Gemini para casos complejos
 
     # Twilio
-    twilio_account_sid: str = Field(..., env="TWILIO_ACCOUNT_SID")
-    twilio_auth_token: str = Field(..., env="TWILIO_AUTH_TOKEN")
-    twilio_phone_number: str = Field(..., env="TWILIO_PHONE_NUMBER")  
+    twilio_account_sid: str = Field(default="", env="TWILIO_ACCOUNT_SID")  # Opcional
+    twilio_auth_token: str = Field(default="", env="TWILIO_AUTH_TOKEN")  # Opcional
+    twilio_phone_number: str = Field(default="", env="TWILIO_PHONE_NUMBER")  # Opcional  
     
     # Horarios
     business_hours: dict = {
@@ -62,7 +62,7 @@ class Settings(BaseSettings):
     
     # Servidor
     host: str = "0.0.0.0"
-    port: int = 8000
+    port: int = Field(default=8080, env="PORT")  # Cloud Run usa PORT env var
     
     class Config:
         env_file = ".env"

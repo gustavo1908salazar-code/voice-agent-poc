@@ -151,5 +151,11 @@ class OpenAISpeechService:
         return speed
 
 
-# Instancia global
-openai_speech_service = OpenAISpeechService()
+# Instancia global (lazy initialization)
+openai_speech_service = None
+if os.getenv("OPENAI_API_KEY"):
+    try:
+        openai_speech_service = OpenAISpeechService()
+    except Exception as e:
+        print(f"⚠️  No se pudo inicializar OpenAI speech service: {e}")
+        openai_speech_service = None
